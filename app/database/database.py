@@ -3,11 +3,8 @@ from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
 from app.core.config import settings
 
 engine: AsyncEngine = create_async_engine(
-    settings.DATABASE_URL,
-    echo=settings.DEBUG,
+    settings.database_url,
+    echo=settings.debug,
     pool_pre_ping=True,
-    pool_recyle=3600,
+    pool_recycle=3600,
 )
-
-
-

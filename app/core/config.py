@@ -51,6 +51,44 @@ class Settings(BaseSettings):
     max_concurrent_checks: int = Field(default=100)
 
     # ------------------------------------------------------------------
+    # Database
+    # ------------------------------------------------------------------
+    mysql_host: str = Field(default="localhost")
+    mysql_port: int = Field(default=3306)
+    mysql_database: str = Field(default="WebsitePulseAI_db")
+    mysql_user: str = Field(default="websitepulse_user")
+    mysql_password: str = Field(default="")
+
+    @property
+    def database_url(self) -> str:
+        """
+        Build the SQLAlchemy asynchronous database connection URL.
+
+        Purpose:
+            Creates the database connection string from the configured
+            MySQL settings.
+
+        How it works:
+            Reads the MySQL configuration values loaded from the .env file
+            and combines them into a SQLAlchemy connection URL using the
+            aiomysql driver.
+
+        Returns:
+            str: SQLAlchemy asynchronous database connection URL.
+
+        Why it's needed:
+            Centralizes the connection string generation so every component
+            of the application uses the same database configuration.
+        """
+
+        return (
+            f"mysql+aiomysql://"
+            f"{self.mysql_user}:{self.mysql_password}"
+            f"@{self.mysql_host}:{self.mysql_port}"
+            f"/{self.mysql_database}"
+        )
+
+    # ------------------------------------------------------------------
     # Pydantic Settings Configuration
     # ------------------------------------------------------------------
     model_config = SettingsConfigDict(
