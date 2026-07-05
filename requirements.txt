@@ -17,3 +17,7 @@ python-dotenv==1.1.1
 
 # Structured Logging
 loguru==0.7.3
+
+sqlalchemy
+aiomysql
+alembic
