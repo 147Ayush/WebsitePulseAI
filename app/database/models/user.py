@@ -8,11 +8,18 @@ Project: WebsitePulseAI
 """
 
 import uuid
+from typing import TYPE_CHECKING
 
 from sqlalchemy import Boolean, String
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database.base import Base
+
+if TYPE_CHECKING:
+    from app.database.models.website import Website
+    from app.database.models.api_key import APIKey
+    from app.database.models.audit_log import AuditLog
+    from app.database.models.alert_channel import AlertChannel
 
 
 class User(Base):
@@ -32,6 +39,30 @@ class User(Base):
     """
 
     __tablename__ = "users"
+
+    # ============================================================
+    # Relationships
+    # ============================================================
+
+    websites: Mapped[list["Website"]] = relationship(
+        back_populates="user",
+        cascade="all, delete-orphan",
+    )
+
+    api_keys: Mapped[list["APIKey"]] = relationship(
+        back_populates="user",
+        cascade="all, delete-orphan",
+    )
+
+    audit_logs: Mapped[list["AuditLog"]] = relationship(
+        back_populates="user",
+        lazy="selectin",
+    )
+
+    alert_channels: Mapped[list["AlertChannel"]] = relationship(
+        back_populates="user",
+        cascade="all, delete-orphan",
+    )
 
     # ============================================================
     # Primary Key
