@@ -1,0 +1,21 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: websitepulseai_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: websitepulseai
+      MYSQL_USER: websitepulseai
+      MYSQL_PASSWORD: websitepulseai_password
+      MYSQL_ROOT_PASSWORD: root_password_change_me
+    ports:
+      - "3307:3306"
+    volumes:
+      - websitepulseai_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uwebsitepulseai", "-pwebsitepulseai_password"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+volumes:
+  websitepulseai_mysql_data:
